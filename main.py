@@ -23,7 +23,9 @@ def write_entry() -> Path:
         try:
             out_dir.mkdir(parents=True, exist_ok=True)
             out_path = out_dir / "entry.txt"
-            out_path.write_text(ENTRY, encoding="utf-8")
+            tmp_path = out_dir / "entry.txt.tmp"
+            tmp_path.write_text(ENTRY, encoding="utf-8", newline="\n")
+            tmp_path.replace(out_path)
             return out_path
         except OSError as exc:
             last_error = exc
